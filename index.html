@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Thanh Thuý & Minh Vít — A Wedding Film · 16.12.2026</title>
+  <meta name="description" content="Trân trọng kính mời bạn đến dự Lễ Thành Hôn của Thanh Thuý & Minh Vít — Thứ Tư, 16.12.2026." />
+  <meta name="theme-color" content="#142018" />
+
+  <meta property="og:title" content="Thanh Thuý & Minh Vít — Thiệp mời cưới" />
+  <meta property="og:description" content="Thứ Tư, 16 tháng 12 năm 2026 · Thôn 9, xã Chư Krey, Gia Lai" />
+  <meta property="og:image" content="images/og.jpg" />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&display=swap&subset=vietnamese" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="locked">
+
+  <!-- Thanh tiến độ phim & hiệu ứng hạt film grain -->
+  <div class="progress-bar"><span id="progressFill"></span></div>
+  <div class="film-grain" aria-hidden="true"></div>
+  <canvas id="bokeh" aria-hidden="true"></canvas>
+
+  <!-- Điều hướng phân cảnh bên phải (như chương phim) -->
+  <nav class="chapters" id="chapters" aria-label="Phân cảnh">
+    <a href="#scene-hero" class="is-active" data-title="Mở đầu"><span></span></a>
+    <a href="#scene-families" data-title="Hai bên gia đình"><span></span></a>
+    <a href="#scene-ceremony" data-title="Lễ Vu Quy"><span></span></a>
+    <a href="#scene-reel" data-title="Thước phim kỷ niệm"><span></span></a>
+    <a href="#scene-party" data-title="Tiệc cưới & Đếm ngược"><span></span></a>
+    <a href="#scene-rsvp" data-title="Xác nhận tham dự"><span></span></a>
+    <a href="#scene-venue" data-title="Địa điểm"><span></span></a>
+    <a href="#scene-wishes" data-title="Sổ lưu bút"><span></span></a>
+    <a href="#scene-gift" data-title="Hộp quà mừng"><span></span></a>
+    <a href="#scene-credits" data-title="Lời cảm ơn"><span></span></a>
+  </nav>
+
+  <!-- ============ 0. MÀN MỞ ĐẦU (CINEMA CURTAIN / POSTER) ============ -->
+  <div id="gate" class="gate" aria-modal="true" role="dialog">
+    <div class="gate__bg photo" data-src="images/hero.jpg" data-label="Ảnh nền poster mở đầu (dùng chung hero.jpg)"></div>
+    <div class="gate__vignette"></div>
+    <div class="gate__letterbox top"></div>
+    <div class="gate__letterbox bottom"></div>
+
+    <div class="gate__center">
+      <p class="gate__studio">A WEDDING FILM · 16.12.2026</p>
+      <div class="gate__hy">囍</div>
+      <p class="gate__invite">Thân mời <b id="guestGate">Quý khách</b></p>
+      <h1 class="gate__title">
+        <span class="script">Thanh Thuý</span>
+        <i class="amp">&</i>
+        <span class="script">Minh Vít</span>
+      </h1>
+      <p class="gate__sub">“Tình yêu không bao giờ phai nhạt”</p>
+
+      <button class="play-btn" id="openBtn" aria-label="Bắt đầu xem thiệp">
+        <span class="play-btn__ring"></span>
+        <span class="play-btn__icon">▶</span>
+        <span class="play-btn__txt">Mở Thiệp & Phát Nhạc</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ============ DÒNG PHIM CHÍNH (CINEMATIC SCENES) ============ -->
+  <main id="film">
+
+    <!-- CẢNH 1: OPENING SHOT (HERO FULL-BLEED + PARALLAX + KEN BURNS) -->
+    <section id="scene-hero" class="scene scene--dark scene--tall">
+      <div class="scene__sticky">
+        <div class="scene__bg" data-parallax="0.28">
+          <div class="photo ken-burns" data-src="images/hero.jpg" data-label="Cảnh 1 · Ảnh chính toàn màn hình (images/hero.jpg · tỉ lệ dọc/ngang đều đẹp)"></div>
+        </div>
+        <div class="scene__shade shade--hero"></div>
+
+        <div class="scene__inner hero-box">
+          <p class="cine-tag anim-line">SCENE 01 · WELCOME TO OUR WEDDING</p>
+          <div class="hero-emblem anim-line d1">囍</div>
+          <h2 class="hero-names">
+            <span class="script anim-write">Thanh Thuý</span>
+            <span class="hero-amp anim-line d2">&</span>
+            <span class="script anim-write d2">Minh Vít</span>
+          </h2>
+          <div class="hero-meta anim-line d3">
+            <span>THỨ TƯ</span>
+            <b>16 . 12 . 2026</b>
+            <span>GIA LAI</span>
+          </div>
+          <p class="cine-sub anim-line d4">“Love never fails — Tình yêu là hành trình đẹp nhất mà chúng ta cùng bước đi.”</p>
+        </div>
+
+        <a href="#scene-families" class="scroll-cue" aria-label="Cuộn xuống xem tiếp">
+          <span class="scroll-cue__txt">CUỘN ĐỂ XEM PHIM</span>
+          <span class="scroll-cue__line"></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- CẢNH 2: GIA ĐÌNH HAI BÊN & CÔ DÂU CHÚ RỂ (CASTING) -->
+    <section id="scene-families" class="scene scene--ivory">
+      <div class="scene__container">
+        <div class="cine-head reveal">
+          <span class="cine-tag cine-tag--dark">SCENE 02 · HAI BÊN GIA ĐÌNH</span>
+          <h2>Trân Trọng Báo Tin</h2>
+          <span class="gold-rule"></span>
+        </div>
+
+        <div class="cast-families">
+          <article class="family-card reveal from-left">
+            <span class="family-card__badge">Nhà Gái</span>
+            <p class="family-card__role">Ông Bà</p>
+            <h3>Nguyễn Đức Thắng</h3>
+            <h3>Phan Thị Mười</h3>
+            <p class="family-card__addr">Thôn 9, xã Chư Krey, Gia Lai</p>
+          </article>
+
+          <div class="cast-divider reveal"><span>囍</span></div>
+
+          <article class="family-card reveal from-right">
+            <span class="family-card__badge">Nhà Trai</span>
+            <p class="family-card__role">Ông Bà</p>
+            <h3>Nguyễn Minh Vương</h3>
+            <h3>Phạm Thị Lan</h3>
+            <p class="family-card__addr">Thôn Tuyết Diêm, xã Vạn Tường, Quảng Ngãi</p>
+          </article>
+        </div>
+
+        <p class="cast-intro reveal">LỄ VU QUY CỦA CON CHÚNG TÔI</p>
+
+        <div class="starring">
+          <div class="star-card reveal from-left">
+            <div class="star-card__frame" data-parallax="-0.06">
+              <div class="photo star-card__photo" data-src="images/co-dau.jpg" data-label="Chân dung Cô Dâu (images/co-dau.jpg)"></div>
+            </div>
+            <p class="star-card__role">Cô Dâu · Thứ Nữ</p>
+            <h3 class="star-card__name">Nguyễn Thị Thanh Thuý</h3>
+          </div>
+
+          <div class="starring__amp script reveal">&</div>
+
+          <div class="star-card reveal from-right">
+            <div class="star-card__frame" data-parallax="0.06">
+              <div class="photo star-card__photo" data-src="images/chu-re.jpg" data-label="Chân dung Chú Rể (images/chu-re.jpg)"></div>
+            </div>
+            <p class="star-card__role">Chú Rể · Út Nam</p>
+            <h3 class="star-card__name">Nguyễn Minh Vít</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CẢNH 3: LỄ VU QUY (FULL-BLEED PARALLAX + THỜI GIAN LỚN) -->
+    <section id="scene-ceremony" class="scene scene--dark scene--full">
+      <div class="scene__bg" data-parallax="0.22">
+        <div class="photo" data-src="images/ceremony-bg.jpg" data-label="Ảnh nền Cảnh 3 · Lễ Vu Quy (images/ceremony-bg.jpg · tuỳ chọn, để trống vẫn sang)"></div>
+      </div>
+      <div class="scene__shade shade--deep"></div>
+
+      <div class="scene__inner ceremony-box">
+        <p class="cine-tag reveal">SCENE 03 · THÔNG TIN LỄ CƯỚI</p>
+        <h2 class="cine-display reveal">Lễ Vu Quy</h2>
+        <p class="ceremony-place reveal">Hôn lễ được cử hành tại <b>Tư Gia Nhà Gái</b></p>
+
+        <div class="big-time reveal">
+          <span class="big-time__lbl">VÀO LÚC</span>
+          <strong class="big-time__clock">09:30</strong>
+          <div class="big-time__date">
+            <span>THỨ TƯ</span>
+            <b>16</b>
+            <span>THÁNG 12</span>
+          </div>
+          <span class="big-time__year">2 0 2 6</span>
+          <span class="big-time__lunar">(Tức ngày 8 tháng 11 năm Bính Ngọ)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CẢNH 4: THƯỚC PHIM KỶ NIỆM (STICKY HORIZONTAL FILM REEL KHI CUỘN DỌC) -->
+    <section id="scene-reel" class="reel-section">
+      <div class="reel-sticky">
+        <div class="reel-top">
+          <span class="cine-tag">SCENE 04 · ALBUM ẢNH</span>
+          <h2>Thước Phim Của Chúng Mình</h2>
+          <p>Cuộn xuống để lướt từng khung hình · Chạm vào ảnh để phóng to</p>
+        </div>
+
+        <!-- Dải phim 35mm trượt ngang theo cuộn chuột / vuốt tay -->
+        <div class="filmstrip-wrap" id="reelViewport">
+          <div class="filmstrip-holes top" aria-hidden="true"></div>
+          <div class="filmstrip" id="filmstrip">
+            <figure class="frame" data-idx="0">
+              <span class="frame__no">01A</span>
+              <div class="photo frame__img" data-src="images/album-1.jpg" data-label="Khung phim 01 (images/album-1.jpg)"></div>
+              <figcaption>“Khoảnh khắc đầu tiên ánh mắt chạm nhau”</figcaption>
+            </figure>
+            <figure class="frame" data-idx="1">
+              <span class="frame__no">02A</span>
+              <div class="photo frame__img" data-src="images/album-2.jpg" data-label="Khung phim 02 (images/album-2.jpg)"></div>
+              <figcaption>“Nắm tay anh qua từng mùa nắng gió”</figcaption>
+            </figure>
+            <figure class="frame" data-idx="2">
+              <span class="frame__no">03A</span>
+              <div class="photo frame__img" data-src="images/album-3.jpg" data-label="Khung phim 03 (images/album-3.jpg)"></div>
+              <figcaption>“Giữa bình yên, chỉ cần có nhau”</figcaption>
+            </figure>
+            <figure class="frame frame--wide" data-idx="3">
+              <span class="frame__no">04A</span>
+              <div class="photo frame__img" data-src="images/album-4.jpg" data-label="Khung phim 04 · Khổ ngang (images/album-4.jpg)"></div>
+              <figcaption>“Một lời hứa cho trăm năm phía trước”</figcaption>
+            </figure>
+            <figure class="frame" data-idx="4">
+              <span class="frame__no">05A</span>
+              <div class="photo frame__img" data-src="images/album-5.jpg" data-label="Khung phim 05 (images/album-5.jpg)"></div>
+              <figcaption>“Hạnh phúc giản đơn từ những điều nhỏ bé”</figcaption>
+            </figure>
+            <figure class="frame" data-idx="5">
+              <span class="frame__no">06A</span>
+              <div class="photo frame__img" data-src="images/album-6.jpg" data-label="Khung phim 06 (images/album-6.jpg)"></div>
+              <figcaption>“Từ hôm nay, mình gọi nhau là nhà”</figcaption>
+            </figure>
+            <figure class="frame" data-idx="6">
+              <span class="frame__no">07A</span>
+              <div class="photo frame__img" data-src="images/album-7.jpg" data-label="Khung phim 07 (images/album-7.jpg)"></div>
+              <figcaption>“16.12.2026 — Ngày chung đôi”</figcaption>
+            </figure>
+          </div>
+          <div class="filmstrip-holes bottom" aria-hidden="true"></div>
+        </div>
+
+        <div class="reel-progress">
+          <span>KHUNG HÌNH <b id="frameNow">01</b> / 07</span>
+          <div class="reel-bar"><i id="reelFill"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CẢNH 5: TIỆC CƯỚI, ĐẾM NGƯỢC & LỊCH -->
+    <section id="scene-party" class="scene scene--ivory">
+      <div class="scene__container">
+        <div class="cine-head reveal">
+          <span class="cine-tag cine-tag--dark">SCENE 05 · THÔNG TIN TIỆC CƯỚI</span>
+          <h2>Tiệc Mừng Chung Đôi</h2>
+          <span class="gold-rule"></span>
+        </div>
+
+        <div class="party-grid">
+          <div class="party-time glass-card reveal from-left">
+            <p class="party-time__sub">Tiệc cưới sẽ diễn ra vào lúc</p>
+            <strong class="party-time__clock">11:00</strong>
+            <div class="party-time__row">
+              <span>Thứ Tư</span>
+              <b>16</b>
+              <span>Tháng 12</span>
+            </div>
+            <p class="party-time__year">2026</p>
+            <p class="party-time__lunar">(Tức ngày 8 tháng 11 năm Bính Ngọ)</p>
+
+            <div class="countdown" id="countdown">
+              <p class="countdown__lbl">Cùng đếm ngược đến giờ khai tiệc</p>
+              <div class="countdown__boxes">
+                <div class="cd-box"><span class="cd-num" data-unit="d">00</span><small>Ngày</small></div>
+                <div class="cd-box"><span class="cd-num" data-unit="h">00</span><small>Giờ</small></div>
+                <div class="cd-box"><span class="cd-num" data-unit="m">00</span><small>Phút</small></div>
+                <div class="cd-box"><span class="cd-num" data-unit="s">00</span><small>Giây</small></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="calendar-card glass-card reveal from-right">
+            <p class="calendar-card__eyebrow">SAVE THE DATE</p>
+            <h3 class="calendar-card__title">Tháng 12 <span>/</span> 2026</h3>
+            <div class="cal-grid" id="calendar"></div>
+            <div class="cal-actions">
+              <a class="btn btn--pine" id="gcalBtn" target="_blank" rel="noopener">＋ Google Calendar</a>
+              <button class="btn btn--outline" id="icsBtn" type="button">＋ Lịch iPhone</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CẢNH 6: XÁC NHẬN THAM DỰ (TẤM VÉ MỜI ĐIỆN ẢNH) -->
+    <section id="scene-rsvp" class="scene scene--dark scene--full">
+      <div class="scene__bg" data-parallax="0.2">
+        <div class="photo" data-src="images/rsvp-bg.jpg" data-label="Ảnh nền Cảnh 6 · RSVP (images/rsvp-bg.jpg · tuỳ chọn)"></div>
+      </div>
+      <div class="scene__shade shade--deep"></div>
+
+      <div class="scene__inner">
+        <div class="cine-head reveal">
+          <span class="cine-tag">SCENE 06 · XÁC NHẬN THAM DỰ</span>
+          <h2 class="light">Tấm Vé Hạnh Phúc</h2>
+          <p class="sub-light">Sự hiện diện của bạn là niềm vinh hạnh cho gia đình chúng tôi. Xin xác nhận để chúng tôi chuẩn bị chu đáo nhất.</p>
+        </div>
+
+        <form class="ticket reveal" id="rsvpForm" novalidate>
+          <div class="ticket__stub">
+            <span>ADMIT ONE · VIP GUEST</span>
+            <b>16 · 12 · 2026</b>
+          </div>
+
+          <div class="ticket__body">
+            <label class="field">
+              <span>Tên của bạn *</span>
+              <input type="text" id="rsvpName" name="name" placeholder="Nhập tên của bạn..." required />
+            </label>
+
+            <fieldset class="field">
+              <span>Bạn sẽ đến chung vui chứ? *</span>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="attend" value="yes" required /><b>Tôi sẽ đến 🥂</b></label>
+                <label class="choice"><input type="radio" name="attend" value="no" /><b>Rất tiếc, tôi bận mất rồi</b></label>
+              </div>
+            </fieldset>
+
+            <div class="rsvp-extra" id="rsvpMore">
+              <label class="field">
+                <span>Số người tham dự (kể cả bạn)</span>
+                <div class="stepper">
+                  <button type="button" data-step="-1" aria-label="Giảm">−</button>
+                  <input type="number" id="rsvpGuests" value="1" min="1" max="10" readonly />
+                  <button type="button" data-step="1" aria-label="Tăng">+</button>
+                </div>
+              </label>
+
+              <fieldset class="field">
+                <span>Buổi tham dự</span>
+                <div class="choices choices--2">
+                  <label class="choice"><input type="checkbox" name="events" value="le" /><b>Lễ 09:30</b></label>
+                  <label class="choice"><input type="checkbox" name="events" value="tiec" checked /><b>Tiệc 11:00</b></label>
+                </div>
+              </fieldset>
+            </div>
+
+            <button type="submit" class="btn btn--gold btn--full" id="rsvpSubmit">Gửi Xác Nhận</button>
+            <p class="rsvp-done" id="rsvpDone" hidden></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- CẢNH 7: ĐỊA ĐIỂM TỔ CHỨC -->
+    <section id="scene-venue" class="scene scene--ivory">
+      <div class="scene__container">
+        <div class="cine-head reveal">
+          <span class="cine-tag cine-tag--dark">SCENE 07 · ĐỊA ĐIỂM</span>
+          <h2>Tiệc Cưới Tổ Chức Tại</h2>
+          <span class="gold-rule"></span>
+        </div>
+
+        <div class="venue-stage glass-card reveal">
+          <div class="venue-stage__info">
+            <span class="venue-badge">TƯ GIA NỮ</span>
+            <h3>Tư Gia Nhà Gái</h3>
+            <p>Thôn 9, xã Chư Krey, Gia Lai</p>
+            <div class="venue-stage__btns">
+              <a class="btn btn--pine" target="_blank" rel="noopener"
+                 href="https://www.google.com/maps/dir/?api=1&destination=13.8639785,108.4807017">➤ Chỉ đường Google Maps</a>
+              <button class="btn btn--outline" type="button" data-copy="Thôn 9, xã Chư Krey, Gia Lai">Sao chép địa chỉ</button>
+            </div>
+          </div>
+
+          <div class="venue-stage__map">
+            <iframe
+              title="Bản đồ địa điểm tiệc cưới"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://maps.google.com/maps?q=13.8639785,108.4807017&z=15&output=embed"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CẢNH 8: SỔ LƯU BÚT -->
+    <section id="scene-wishes" class="scene scene--sage">
+      <div class="scene__container">
+        <div class="cine-head reveal">
+          <span class="cine-tag cine-tag--dark">SCENE 08 · SỔ LƯU BÚT</span>
+          <h2>Lời Chúc Gửi Trao</h2>
+          <span class="gold-rule"></span>
+          <p class="cine-desc">Mỗi lời chúc là một thước phim ấm áp lưu giữ mãi trong lòng hai đứa</p>
+        </div>
+
+        <form class="wish-box glass-card reveal" id="wishForm" novalidate>
+          <input type="text" id="wishName" placeholder="Nhập tên của bạn *" maxlength="40" required />
+          <div class="wish-box__area">
+            <textarea id="wishText" rows="3" placeholder="Nhập lời chúc tốt đẹp đến cô dâu & chú rể *" maxlength="300" required></textarea>
+            <button type="button" class="magic-btn" id="magicBtn" title="Gợi ý lời chúc hay">🪄 Gợi ý</button>
+          </div>
+          <button type="submit" class="btn btn--pine btn--full">Gửi Lời Chúc</button>
+        </form>
+      </div>
+
+      <div class="marquee" id="wishWall">
+        <div class="marquee__track" id="wishTrack"></div>
+      </div>
+      <p class="wish-empty" id="wishEmpty">Chưa có lời chúc nào. Hãy là người đầu tiên viết lên thước phim này!</p>
+    </section>
+
+    <!-- CẢNH 9: HỘP QUÀ MỪNG -->
+    <section id="scene-gift" class="scene scene--ivory">
+      <div class="scene__container center">
+        <div class="cine-head reveal">
+          <span class="cine-tag cine-tag--dark">SCENE 09 · HỘP QUÀ MỪNG</span>
+          <h2>Gửi Trao Yêu Thương</h2>
+          <span class="gold-rule"></span>
+          <p class="cine-desc">Nếu ở xa chưa thể đến dự, bạn có thể gửi quà mừng hạnh phúc tới hai vợ chồng tại đây</p>
+        </div>
+
+        <button class="red-packets reveal" id="giftBtn" type="button" aria-label="Mở hộp quà mừng">
+          <span class="packet packet--left"><i>囍</i></span>
+          <span class="packet packet--right"><i>囍</i></span>
+          <b class="sparkle sp1">✦</b><b class="sparkle sp2">✦</b><b class="sparkle sp3">✦</b>
+        </button>
+        <p class="packet-hint">Chạm vào phong bì để mở QR</p>
+      </div>
+    </section>
+
+    <!-- CẢNH 10: LỜI CẢM ƠN & END CREDITS (KẾT PHIM) -->
+    <section id="scene-credits" class="scene scene--dark scene--tall">
+      <div class="scene__bg" data-parallax="0.24">
+        <div class="photo ken-burns" data-src="images/thank-you.jpg" data-label="Cảnh kết · Ảnh Lời Cảm Ơn toàn màn hình (images/thank-you.jpg)"></div>
+      </div>
+      <div class="scene__shade shade--credits"></div>
+
+      <div class="scene__inner credits-box">
+        <p class="cine-tag reveal">FINAL SCENE · THANK YOU</p>
+        <h2 class="credits-script script reveal">Thank You</h2>
+        <p class="credits-quote reveal">“Sự hiện diện của quý khách là niềm vinh hạnh của gia đình chúng tôi!”</p>
+
+        <div class="credits-roll reveal">
+          <div><span>CÔ DÂU</span><b>Nguyễn Thị Thanh Thuý</b></div>
+          <div><span>CHÚ RỂ</span><b>Nguyễn Minh Vít</b></div>
+          <div><span>NGÀY CÔNG CHIẾU</span><b>16 . 12 . 2026</b></div>
+          <div><span>BỐI CẢNH</span><b>Chư Krey, Gia Lai</b></div>
+        </div>
+
+        <p class="credits-sign script reveal">Thanh Thuý & Minh Vít</p>
+        <p class="credits-end">— THE BEGINNING OF FOREVER · ♡ —</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Nút đĩa than phát nhạc -->
+  <button class="vinyl" id="musicBtn" aria-label="Bật/tắt nhạc nền" hidden>
+    <span class="vinyl__disc"><i class="vinyl__center"></i></span>
+    <span class="vinyl__bars"><i></i><i></i><i></i></span>
+  </button>
+  <audio id="bgm" src="music/nhac-nen.mp3" loop preload="none"></audio>
+
+  <!-- Lightbox xem ảnh lớn -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox__close" data-close aria-label="Đóng">×</button>
+    <button class="lightbox__nav prev" id="lbPrev" aria-label="Trước">‹</button>
+    <div class="lightbox__stage" id="lbStage"></div>
+    <button class="lightbox__nav next" id="lbNext" aria-label="Sau">›</button>
+    <p class="lightbox__caption" id="lbCap"></p>
+  </div>
+
+  <!-- Modal Hộp quà mừng QR -->
+  <div class="modal" id="giftModal" hidden>
+    <div class="modal__card">
+      <button class="modal__close" data-close aria-label="Đóng">×</button>
+      <p class="cine-tag cine-tag--dark">WEDDING GIFT</p>
+      <h3 class="modal__title">Hộp Quà Mừng</h3>
+
+      <div class="tabs" role="tablist">
+        <button class="tab is-active" data-tab="bride" role="tab">Cô Dâu</button>
+        <button class="tab" data-tab="groom" role="tab">Chú Rể</button>
+      </div>
+
+      <div class="tabpane is-active" data-pane="bride">
+        <div class="photo qr-box" data-src="images/qr-co-dau.jpg" data-label="Mã QR Cô Dâu (images/qr-co-dau.jpg)"></div>
+        <dl class="bank-info">
+          <div><dt>Ngân hàng</dt><dd>BIDV</dd></div>
+          <div><dt>Số tài khoản</dt><dd>8887541621</dd></div>
+          <div><dt>Chủ tài khoản</dt><dd>Nguyễn Thị Thanh Thuý</dd></div>
+        </dl>
+        <div class="modal__btns">
+          <button class="btn btn--pine" data-copy="8887541621">Sao chép STK</button>
+          <a class="btn btn--outline" href="images/qr-co-dau.jpg" download>Lưu mã QR</a>
+        </div>
+      </div>
+
+      <div class="tabpane" data-pane="groom">
+        <div class="photo qr-box" data-src="images/qr-chu-re.jpg" data-label="Mã QR Chú Rể (images/qr-chu-re.jpg)"></div>
+        <dl class="bank-info">
+          <div><dt>Ngân hàng</dt><dd>(đang cập nhật)</dd></div>
+          <div><dt>Số tài khoản</dt><dd>(đang cập nhật)</dd></div>
+          <div><dt>Chủ tài khoản</dt><dd>Nguyễn Minh Vít</dd></div>
+        </dl>
+        <div class="modal__btns">
+          <button class="btn btn--pine" data-copy="">Sao chép STK</button>
+          <a class="btn btn--outline" href="images/qr-chu-re.jpg" download>Lưu mã QR</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
