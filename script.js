@@ -501,7 +501,7 @@ function fireConfetti(n = 120) {
   const ctx = cv.getContext("2d");
   const dpr = Math.min(devicePixelRatio || 1, 2);
   cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
-  const colors = ["#C8A96A", "#E6D2A6", "#2F4A3A", "#A9B8A2", "#FAF6EE"];
+  const colors = ["#CFA95E", "#EDD59F", "#38986D", "#78C49C", "#FAF8F2"];
   const parts = Array.from({ length: n }, () => ({
     x: cv.width / 2 + (Math.random() - 0.5) * 100 * dpr,
     y: cv.height * 0.65,
