@@ -129,14 +129,15 @@ function onScrollTick() {
   // 1. Thanh tiến độ phim
   progressFill.style.width = `${Math.min(100, (sy / maxScroll) * 100).toFixed(2)}%`;
 
-  // 2. Parallax nhẹ theo vị trí khung hình
+  // 2. Parallax nhẹ theo vị trí khung hình (giới hạn biên để không hở mép trên/dưới trên màn hình dọc)
   for (const el of parallaxItems) {
     const speed = parseFloat(el.dataset.parallax) || 0.2;
-    const parent = el.closest(".scene, .star-card") || el;
+    const parent = el.closest(".scene__sticky, .scene, .star-card") || el;
     const rect = parent.getBoundingClientRect();
     if (rect.bottom < -200 || rect.top > vh + 200) continue;
     const centerOffset = (rect.top + rect.height / 2 - vh / 2);
-    const y = -centerOffset * speed;
+    const maxShift = rect.height * 0.18;
+    const y = Math.max(-maxShift, Math.min(maxShift, -centerOffset * speed));
     el.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
   }
 
