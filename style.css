@@ -103,6 +103,11 @@ a { color: inherit; text-decoration: none; }
   background-size: cover; background-position: center;
   overflow: hidden;
 }
+.gate__bg, #scene-hero .photo { background-position: center 24%; }
+#scene-ceremony .photo { background-position: center 68%; }
+#scene-rsvp .photo { background-position: center 56%; }
+#scene-credits .photo { background-position: center 68%; }
+.frame__img { background-position: center 36%; }
 .photo.is-empty {
   background:
     radial-gradient(circle at 30% 25%, rgba(237,213,159,.24), transparent 55%),
@@ -177,8 +182,14 @@ a { color: inherit; text-decoration: none; }
 }
 .gate__invite { font: italic 400 20px var(--f-serif); color: rgba(250,246,238,.88); margin-bottom: 6px; }
 .gate__invite b { font-style: normal; font-weight: 600; color: var(--gold-light); }
-.gate__title { font-weight: 400; line-height: 1.05; margin: 8px 0 12px; }
-.gate__title .script { font-size: clamp(50px, 11vw, 86px); display: inline-block; text-shadow: 0 8px 30px rgba(0,0,0,.5); }
+.gate__title { font-weight: 400; line-height: 1.18; margin: 8px 0 12px; }
+.gate__title .script {
+  font-size: clamp(50px, 11vw, 86px);
+  display: inline-block;
+  padding: 0.14em 0.12em 0.2em;
+  margin: -0.1em -0.06em -0.14em;
+  text-shadow: 0 8px 30px rgba(0,0,0,.5);
+}
 .gate__title .amp { font: italic 400 clamp(26px, 5vw, 42px) var(--f-serif); color: var(--gold); margin: 0 12px; }
 .gate__sub { font: italic 17px var(--f-serif); color: rgba(250,246,238,.75); margin-bottom: 32px; }
 
@@ -298,12 +309,15 @@ a { color: inherit; text-decoration: none; }
   border: 1px solid rgba(230,210,166,.7); display: grid; place-items: center;
   font: 600 28px var(--f-serif); color: var(--gold-light);
 }
-.hero-names { font-weight: 400; line-height: 1.04; }
+.hero-names { font-weight: 400; line-height: 1.16; overflow: visible; }
 .hero-names .script {
-  display: block; font-size: clamp(60px, 14vw, 108px);
+  display: block;
+  font-size: clamp(60px, 14vw, 108px);
+  padding: 0.16em 0.15em 0.24em;
+  margin: -0.12em -0.1em -0.18em;
   text-shadow: 0 8px 34px rgba(0,0,0,.45);
 }
-.hero-amp { display: block; font: italic 400 32px var(--f-serif); color: var(--gold); margin: 2px 0; }
+.hero-amp { display: block; font: italic 400 32px var(--f-serif); color: var(--gold); margin: 4px 0; }
 .hero-meta {
   margin: 26px auto 14px; display: inline-flex; align-items: center; gap: 18px;
   padding: 10px 26px; border-top: 1px solid rgba(200,169,106,.45); border-bottom: 1px solid rgba(200,169,106,.45);
@@ -327,13 +341,13 @@ a { color: inherit; text-decoration: none; }
 @keyframes cueDrop { to { top: 40px; } }
 
 .anim-line { opacity: 0; transform: translateY(22px); transition: all 1.1s var(--ease); }
-.anim-write { clip-path: inset(0 100% 0 0); transition: clip-path 1.8s var(--ease); }
+.anim-write { clip-path: inset(-30% 105% -35% -15%); transition: clip-path 1.8s var(--ease); }
 body.opened .anim-line { opacity: 1; transform: none; transition-delay: .4s; }
 body.opened .anim-line.d1 { transition-delay: .65s; }
 body.opened .anim-line.d2 { transition-delay: 1.25s; }
 body.opened .anim-line.d3 { transition-delay: 1.95s; }
 body.opened .anim-line.d4 { transition-delay: 2.2s; }
-body.opened .anim-write { clip-path: inset(0 -10% 0 0); transition-delay: .8s; }
+body.opened .anim-write { clip-path: inset(-30% -20% -35% -15%); transition-delay: .8s; }
 body.opened .anim-write.d2 { transition-delay: 1.4s; }
 
 /* =========================================================
@@ -635,7 +649,7 @@ body.opened .anim-write.d2 { transition-delay: 1.4s; }
 }
 .wish-card p { font: italic 17px/1.45 var(--f-serif); min-height: 70px; color: var(--ink); }
 .wish-card__foot { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
-.wish-card__name { font: 24px var(--f-script); color: var(--pine); }
+.wish-card__name { font: 24px/1.35 var(--f-script); color: var(--pine); padding: 2px 4px; }
 .wish-like { font-size: 13px; color: var(--muted); display: inline-flex; align-items: center; gap: 4px; }
 .wish-like.liked { color: #B85248; }
 .wish-empty { text-align: center; font: italic 18px var(--f-serif); color: var(--muted); margin-top: 20px; padding: 0 20px; }
@@ -672,7 +686,7 @@ body.opened .anim-write.d2 { transition-delay: 1.4s; }
    CẢNH 10: CREDITS KẾT PHIM
    ========================================================= */
 .credits-box { padding: 80px 20px; }
-.credits-script { font-size: clamp(64px, 14vw, 110px); color: var(--gold-light); line-height: 1; }
+.credits-script { font-size: clamp(64px, 14vw, 110px); color: var(--gold-light); line-height: 1.2; padding: 0.1em 0.12em 0.18em; }
 .credits-quote { font: italic 22px/1.5 var(--f-serif); max-width: 520px; margin: 14px auto 40px; color: rgba(250,246,238,.9); }
 .credits-roll {
   max-width: 420px; margin: 0 auto 40px; display: grid; gap: 12px;
@@ -681,7 +695,7 @@ body.opened .anim-write.d2 { transition-delay: 1.4s; }
 .credits-roll div { display: flex; justify-content: space-between; gap: 16px; font-size: 13px; }
 .credits-roll span { letter-spacing: .24em; color: var(--gold); font-size: 11px; }
 .credits-roll b { font: 600 17px var(--f-serif); color: var(--ivory); }
-.credits-sign { font-size: 42px; color: var(--ivory); }
+.credits-sign { font-size: 42px; line-height: 1.3; padding: 0.1em 0.12em; color: var(--ivory); }
 .credits-end { margin-top: 28px; font-size: 11px; letter-spacing: .38em; color: rgba(230,210,166,.6); }
 
 /* =========================================================
@@ -737,7 +751,7 @@ body.opened .anim-write.d2 { transition-delay: 1.4s; }
 .tab { padding: 8px 22px; border-radius: 99px; font-size: 13px; font-weight: 500; color: var(--pine); }
 .tab.is-active { background: var(--pine); color: var(--ivory); }
 .tabpane { display: none; } .tabpane.is-active { display: block; }
-.qr-box { width: 210px; aspect-ratio: 1; margin: 0 auto; border-radius: 16px; background-size: contain; background-repeat: no-repeat; background-color: #fff; border: 1px solid rgba(200,169,106,.45); }
+.qr-box { width: 216px; aspect-ratio: 1; margin: 16px auto 0; border-radius: 16px; background-size: contain; background-repeat: no-repeat; background-color: #fff; border: 1px solid rgba(200,169,106,.45); }
 .bank-info { margin: 16px 0; background: #fff; border-radius: 14px; padding: 12px 16px; display: grid; gap: 6px; font-size: 13px; }
 .bank-info div { display: flex; justify-content: space-between; gap: 10px; }
 .bank-info dt { color: var(--muted); } .bank-info dd { font-weight: 600; color: var(--pine); }

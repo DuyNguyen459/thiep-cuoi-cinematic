@@ -132,7 +132,7 @@
         <div class="starring">
           <div class="star-card reveal from-left">
             <div class="star-card__frame" data-parallax="-0.06">
-              <div class="photo star-card__photo" data-src="images/co-dau.jpg" data-label="Chân dung Cô Dâu (images/co-dau.jpg)"></div>
+              <div class="photo star-card__photo" data-src="images/co-dau.jpg?v=3" data-label="Chân dung Cô Dâu (images/co-dau.jpg)"></div>
             </div>
             <p class="star-card__role">Cô Dâu · Thứ Nữ</p>
             <h3 class="star-card__name">Nguyễn Thị Thanh Thuý</h3>
@@ -142,7 +142,7 @@
 
           <div class="star-card reveal from-right">
             <div class="star-card__frame" data-parallax="0.06">
-              <div class="photo star-card__photo" data-src="images/chu-re.jpg" data-label="Chân dung Chú Rể (images/chu-re.jpg)"></div>
+              <div class="photo star-card__photo" data-src="images/chu-re.jpg?v=3" data-label="Chân dung Chú Rể (images/chu-re.jpg)"></div>
             </div>
             <p class="star-card__role">Chú Rể · Út Nam</p>
             <h3 class="star-card__name">Nguyễn Minh Vít</h3>
@@ -445,11 +445,11 @@
   </main>
 
   <!-- Nút đĩa than phát nhạc -->
-  <button class="vinyl" id="musicBtn" aria-label="Bật/tắt nhạc nền" hidden>
+  <button class="vinyl" id="musicBtn" aria-label="Bật/tắt nhạc nền" title="Nhạc nền: Em Đồng Ý (I Do) — Đức Phúc x 911" hidden>
     <span class="vinyl__disc"><i class="vinyl__center"></i></span>
     <span class="vinyl__bars"><i></i><i></i><i></i></span>
   </button>
-  <audio id="bgm" src="music/nhac-nen.mp3" loop preload="none"></audio>
+  <audio id="bgm" src="music/nhac-nen.mp3" loop preload="auto"></audio>
 
   <!-- Lightbox xem ảnh lớn -->
   <div class="lightbox" id="lightbox" hidden>
@@ -467,13 +467,8 @@
       <p class="cine-tag cine-tag--dark">WEDDING GIFT</p>
       <h3 class="modal__title">Hộp Quà Mừng</h3>
 
-      <div class="tabs" role="tablist">
-        <button class="tab is-active" data-tab="bride" role="tab">Cô Dâu</button>
-        <button class="tab" data-tab="groom" role="tab">Chú Rể</button>
-      </div>
-
-      <div class="tabpane is-active" data-pane="bride">
-        <div class="photo qr-box" data-src="images/qr-co-dau.jpg" data-label="Mã QR Cô Dâu (images/qr-co-dau.jpg)"></div>
+      <div class="tabpane is-active">
+        <div class="photo qr-box" data-src="images/qr-co-dau.png" data-label="Mã QR Cô Dâu"></div>
         <dl class="bank-info">
           <div><dt>Ngân hàng</dt><dd>BIDV</dd></div>
           <div><dt>Số tài khoản</dt><dd>8887541621</dd></div>
@@ -481,20 +476,7 @@
         </dl>
         <div class="modal__btns">
           <button class="btn btn--pine" data-copy="8887541621">Sao chép STK</button>
-          <a class="btn btn--outline" href="images/qr-co-dau.jpg" download>Lưu mã QR</a>
-        </div>
-      </div>
-
-      <div class="tabpane" data-pane="groom">
-        <div class="photo qr-box" data-src="images/qr-chu-re.jpg" data-label="Mã QR Chú Rể (images/qr-chu-re.jpg)"></div>
-        <dl class="bank-info">
-          <div><dt>Ngân hàng</dt><dd>(đang cập nhật)</dd></div>
-          <div><dt>Số tài khoản</dt><dd>(đang cập nhật)</dd></div>
-          <div><dt>Chủ tài khoản</dt><dd>Nguyễn Minh Vít</dd></div>
-        </dl>
-        <div class="modal__btns">
-          <button class="btn btn--pine" data-copy="">Sao chép STK</button>
-          <a class="btn btn--outline" href="images/qr-chu-re.jpg" download>Lưu mã QR</a>
+          <a class="btn btn--outline" href="images/qr-co-dau.png" download="QR-Thanh-Thuy-BIDV.png">Lưu mã QR</a>
         </div>
       </div>
     </div>
