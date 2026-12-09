@@ -150,8 +150,8 @@ function onScrollTick() {
       const maxX = Math.max(0, filmstrip.scrollWidth - window.innerWidth);
       filmstrip.style.transform = `translate3d(${(-p * maxX).toFixed(1)}px, 0, 0)`;
       const idx = Math.min(7, Math.max(1, Math.round(p * 6) + 1));
-      frameNow.textContent = pad(idx);
-      reelFill.style.width = `${Math.max(14, p * 100).toFixed(1)}%`;
+      if (frameNow) frameNow.textContent = pad(idx);
+      if (reelFill) reelFill.style.width = `${Math.max(14, p * 100).toFixed(1)}%`;
     }
   }
 
