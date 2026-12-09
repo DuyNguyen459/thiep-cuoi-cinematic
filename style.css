@@ -173,8 +173,13 @@ a { color: inherit; text-decoration: none; }
 .gate__letterbox.top { top: 0; border-bottom: 1px solid rgba(200,169,106,.28); }
 .gate__letterbox.bottom { bottom: 0; border-top: 1px solid rgba(200,169,106,.28); }
 
-.gate__center { position: relative; z-index: 3; text-align: center; padding: 24px; max-width: 640px; transition: opacity .6s, transform .8s var(--ease); }
-.gate__studio { font-size: 11px; letter-spacing: .5em; color: var(--gold-light); text-transform: uppercase; }
+.gate__center { position: relative; z-index: 3; width: 100%; text-align: center; padding: 24px 18px; max-width: 640px; transition: opacity .6s, transform .8s var(--ease); }
+.gate__studio { font-size: 11px; letter-spacing: .5em; padding-left: .5em; color: var(--gold-light); text-transform: uppercase; }
+@media (max-width: 600px) {
+  .gate__studio { font-size: 10px; letter-spacing: .28em; padding-left: .28em; }
+  .gate__title .script { display: block; margin: -0.1em 0 -0.14em; }
+  .gate__title .amp { display: block; margin: 2px 0; }
+}
 .gate__hy {
   width: 56px; height: 56px; margin: 18px auto 14px; border-radius: 50%;
   border: 1px solid rgba(200,169,106,.65); display: grid; place-items: center;
@@ -226,11 +231,11 @@ a { color: inherit; text-decoration: none; }
    KHUNG SCENE ĐIỆN ẢNH CHUNG
    ========================================================= */
 .scene { position: relative; width: 100%; overflow: hidden; }
-.scene--full { min-height: 100svh; display: flex; align-items: center; justify-content: center; padding: 100px 22px; }
-.scene--tall { min-height: 104svh; display: flex; align-items: center; justify-content: center; }
+.scene--full { min-height: 100svh; display: flex; align-items: center; justify-content: center; padding: 88px 20px; }
+.scene--tall { min-height: 100svh; display: flex; align-items: center; justify-content: center; }
 .scene__sticky {
-  position: relative; width: 100%; align-self: stretch; min-height: 104svh; overflow: hidden;
-  display: flex; align-items: flex-end; justify-content: center; padding: 80px 22px 88px;
+  position: relative; width: 100%; align-self: stretch; min-height: 100svh; overflow: hidden;
+  display: flex; align-items: center; justify-content: center; padding: 56px 20px 72px;
 }
 .scene--dark { color: var(--ivory); background: var(--pine-deep); }
 .scene--ivory { color: var(--ink); background: var(--ivory); padding: 110px 22px; }
@@ -244,7 +249,7 @@ a { color: inherit; text-decoration: none; }
 }
 .scene__shade { position: absolute; inset: -2px 0; z-index: 1; pointer-events: none; }
 .shade--hero {
-  background: linear-gradient(180deg, rgba(22,72,50,.45) 0%, rgba(22,72,50,.12) 38%, rgba(20,64,44,.82) 100%);
+  background: linear-gradient(180deg, rgba(20,64,44,.48) 0%, rgba(20,64,44,.32) 45%, rgba(18,58,40,.82) 100%);
 }
 .shade--deep {
   background: radial-gradient(circle at center, rgba(32,98,68,.55) 0%, rgba(20,64,44,.84) 100%);
@@ -260,7 +265,7 @@ a { color: inherit; text-decoration: none; }
 /* Tiêu đề phân cảnh */
 .cine-tag {
   display: inline-block; font: 500 11px var(--f-sans);
-  letter-spacing: .42em; text-transform: uppercase;
+  letter-spacing: .42em; padding-left: .42em; text-transform: uppercase;
   color: var(--gold-light); margin-bottom: 12px;
 }
 .cine-tag--dark { color: var(--gold); }
@@ -306,29 +311,30 @@ a { color: inherit; text-decoration: none; }
 /* =========================================================
    CẢNH 1: HERO ĐIỆN ẢNH
    ========================================================= */
-.hero-box { padding-bottom: 18px; }
+.hero-box { padding-bottom: 0; }
 .hero-emblem {
   width: 62px; height: 62px; margin: 8px auto 18px; border-radius: 50%;
   border: 1px solid rgba(230,210,166,.7); display: grid; place-items: center;
   font: 600 28px var(--f-serif); color: var(--gold-light);
 }
-.hero-names { font-weight: 400; line-height: 1.16; overflow: visible; }
+.hero-names { font-weight: 400; line-height: 1.16; overflow: visible; text-align: center; }
 .hero-names .script {
   display: block;
-  font-size: clamp(60px, 14vw, 108px);
+  font-size: clamp(56px, 14vw, 108px);
   padding: 0.16em 0.15em 0.24em;
-  margin: -0.12em -0.1em -0.18em;
+  margin: -0.12em 0 -0.18em;
   text-shadow: 0 8px 34px rgba(0,0,0,.45);
 }
 .hero-amp { display: block; font: italic 400 32px var(--f-serif); color: var(--gold); margin: 4px 0; }
 .hero-meta {
-  margin: 26px auto 14px; display: inline-flex; align-items: center; gap: 18px;
+  margin: 26px auto 14px; display: inline-flex; align-items: center; justify-content: center; gap: 18px;
   padding: 10px 26px; border-top: 1px solid rgba(200,169,106,.45); border-bottom: 1px solid rgba(200,169,106,.45);
   font: 500 13px var(--f-serif); letter-spacing: .28em; white-space: nowrap;
 }
 .hero-meta b { font-size: 20px; color: var(--gold-light); }
 @media (max-width: 480px) {
-  .scene__sticky { padding: 64px 16px 76px; }
+  .scene__sticky { padding: 44px 16px 68px; }
+  .cine-tag { font-size: 10px; letter-spacing: .24em; padding-left: .24em; }
   .hero-emblem { width: 52px; height: 52px; font-size: 24px; margin: 4px auto 10px; }
   .hero-meta { gap: 10px; padding: 8px 12px; font-size: 11px; letter-spacing: .16em; margin: 18px auto 12px; }
   .hero-meta b { font-size: 16px; }
@@ -336,12 +342,12 @@ a { color: inherit; text-decoration: none; }
 .cine-sub { font: italic 18px var(--f-serif); color: rgba(250,246,238,.82); max-width: 480px; margin: 0 auto; }
 
 .scroll-cue {
-  position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 3;
-  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 3;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
 }
-.scroll-cue__txt { font-size: 9px; letter-spacing: .38em; color: rgba(250,246,238,.7); }
+.scroll-cue__txt { font-size: 9px; letter-spacing: .38em; padding-left: .38em; white-space: nowrap; color: rgba(250,246,238,.7); }
 .scroll-cue__line {
-  width: 1px; height: 40px; background: rgba(255,255,255,.22); position: relative; overflow: hidden;
+  width: 1px; height: 32px; background: rgba(255,255,255,.22); position: relative; overflow: hidden;
 }
 .scroll-cue__line::after {
   content: ""; position: absolute; left: 0; top: -40px; width: 100%; height: 40px;
